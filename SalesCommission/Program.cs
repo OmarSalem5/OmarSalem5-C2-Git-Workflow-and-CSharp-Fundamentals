@@ -83,10 +83,18 @@ if (returnRate > 10)
 {
     commissionDeduction = originalCommission * 0.50m;
 }
-
 // Calculate final commission
 decimal finalCommission = originalCommission - commissionDeduction;
+// Final Monthly Compensation
 
+// Performance Bonus
+decimal performanceBonus = 0m;
+
+if (achievementPercentage >= 150 && returnRate <= 5)
+{
+    performanceBonus = 2000m;
+}
+decimal finalMonthlyCompensation = basicSalary + finalCommission + performanceBonus;
 // ========== REPORT ==========
 
 // ========== REPORT ==========
@@ -106,6 +114,8 @@ if (isValid)
     Console.WriteLine("Original Commission: " + originalCommission.ToString("N2"));
     Console.WriteLine("Deduction: " + commissionDeduction.ToString("N2"));
     Console.WriteLine("Final Commission: " + finalCommission.ToString("N2"));
+    Console.WriteLine($"Performance Bonus: {performanceBonus:N2}");
+    Console.WriteLine($"Final Monthly Compensation: {finalMonthlyCompensation:N2}");
 }
 else
 {
