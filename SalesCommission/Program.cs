@@ -72,7 +72,9 @@ else
 decimal originalCommission = netSales * commissionRate;
 
 // Calculate return rate
-decimal returnRate = (returnedProducts / grossSales) * 100;
+decimal returnRate = grossSales == 0
+    ? 0m
+    : (returnedProducts / grossSales) * 100;
 
 // Calculate commission deduction
 decimal commissionDeduction = 0m;
