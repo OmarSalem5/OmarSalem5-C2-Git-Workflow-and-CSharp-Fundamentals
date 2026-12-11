@@ -18,7 +18,29 @@ string errorMessage = "";
 decimal netSales = grossSales - returnedProducts;
 // Calculate achievement percentage
 decimal achievementPercentage = (netSales / monthlyTarget) * 100;
+// Determine commission rate
 
+decimal commissionRate;
+
+if (achievementPercentage < 50)
+{
+    commissionRate = 0m;
+}
+else if (achievementPercentage < 100)
+{
+    commissionRate = 0.02m;
+}
+else if (achievementPercentage < 150)
+{
+    commissionRate = 0.05m;
+}
+else
+{
+    commissionRate = 0.08m;
+}
+
+// Calculate original commission
+decimal originalCommission = netSales * commissionRate;
 // ========== REPORT ==========
 
 if (isValid)
