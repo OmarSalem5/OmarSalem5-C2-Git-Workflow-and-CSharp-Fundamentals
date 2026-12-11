@@ -39,11 +39,16 @@ else if (monthlyTarget <= 0)
 }
 // ========== CALCULATIONS ==========
 
+
+// ========== CALCULATIONS ==========
+
+// Calculate net sales
 decimal netSales = grossSales - returnedProducts;
+
 // Calculate achievement percentage
 decimal achievementPercentage = (netSales / monthlyTarget) * 100;
-// Determine commission rate
 
+// Determine commission rate
 decimal commissionRate;
 
 if (achievementPercentage < 50)
@@ -65,6 +70,21 @@ else
 
 // Calculate original commission
 decimal originalCommission = netSales * commissionRate;
+
+// Calculate return rate
+decimal returnRate = (returnedProducts / grossSales) * 100;
+
+// Calculate commission deduction
+decimal commissionDeduction = 0m;
+
+if (returnRate > 10)
+{
+    commissionDeduction = originalCommission * 0.50m;
+}
+
+// Calculate final commission
+decimal finalCommission = originalCommission - commissionDeduction;
+
 // ========== REPORT ==========
 
 if (isValid)
