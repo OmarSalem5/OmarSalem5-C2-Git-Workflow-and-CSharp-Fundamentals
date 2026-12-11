@@ -89,8 +89,16 @@ decimal finalCommission = originalCommission - commissionDeduction;
 
 if (isValid)
 {
+    Console.WriteLine("========== SALES COMMISSION REPORT ==========");
     Console.WriteLine("Employee Name: " + employeeName);
-    Console.WriteLine("Net Sales: " + netSales);
+    Console.WriteLine("Basic Salary: " + basicSalary.ToString("N2"));
+    Console.WriteLine("Gross Sales: " + grossSales.ToString("N2"));
+    Console.WriteLine("Returned Products: " + returnedProducts.ToString("N2"));
+    Console.WriteLine("Net Sales: " + netSales.ToString("N2"));
+    Console.WriteLine("Monthly Target: " + monthlyTarget.ToString("N2"));
+    Console.WriteLine("Achievement: " + achievementPercentage.ToString("N2") + "%");
+    Console.WriteLine("Commission Rate: " + (commissionRate * 100).ToString("N0") + "%");
+    Console.WriteLine("Original Commission: " + originalCommission.ToString("N2"));
 }
 else
 {
