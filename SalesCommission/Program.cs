@@ -16,7 +16,8 @@ string errorMessage = "";
 // ========== CALCULATIONS ==========
 
 decimal netSales = grossSales - returnedProducts;
-
+// Calculate achievement percentage
+decimal achievementPercentage = (netSales / monthlyTarget) * 100;
 
 // ========== REPORT ==========
 
