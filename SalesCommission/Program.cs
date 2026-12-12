@@ -50,7 +50,25 @@ decimal achievementPercentage = (netSales / monthlyTarget) * 100;
 
 // Determine commission rate
 decimal commissionRate;
+// Calculate Performance Status
+string performanceStatus;
 
+if (achievementPercentage >= 150)
+{
+    performanceStatus = "Outstanding";
+}
+else if (achievementPercentage >= 100)
+{
+    performanceStatus = "Target Achieved";
+}
+else if (achievementPercentage >= 50)
+{
+    performanceStatus = "Below Target";
+}
+else
+{
+    performanceStatus = "Needs Improvement";
+}
 if (achievementPercentage < 50)
 {
     commissionRate = 0m;
@@ -109,6 +127,7 @@ if (isValid)
     Console.WriteLine("Net Sales: " + netSales.ToString("N2"));
     Console.WriteLine("Monthly Target: " + monthlyTarget.ToString("N2"));
     Console.WriteLine("Achievement: " + achievementPercentage.ToString("N2") + "%");
+    Console.WriteLine("Performance Status: " + performanceStatus);
     Console.WriteLine("Return Rate: " + returnRate.ToString("N2") + "%");
     Console.WriteLine("Commission Rate: " + (commissionRate * 100).ToString("N0") + "%");
     Console.WriteLine("Original Commission: " + originalCommission.ToString("N2"));
